@@ -1,0 +1,34 @@
+# Cluster Toolkit (external dependency - clone separately)
+cluster-toolkit/
+
+# Generated Terraform configurations (project-specific)
+af3-slurm/
+
+# Credentials and sensitive files
+*credentials*.json
+*.pem
+*.key
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Terraform
+.terraform/
+.terraform.lock.hcl
+terraform.tfstate
+terraform.tfstate.backup
+*.tfvars
+
+# IDE
+.vscode/
+.idea/
+
+# Backups
+*.bak
+*.original
+*~
+
+# Logs
+*.log
