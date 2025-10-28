@@ -3,6 +3,7 @@ cluster-toolkit/
 
 # Generated Terraform configurations (project-specific)
 af3-slurm/
+!cluster_configs/af3-slurm/
 
 # Credentials and sensitive files
 *credentials*.json
