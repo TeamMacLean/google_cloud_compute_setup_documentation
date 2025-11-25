@@ -1,7 +1,9 @@
-# Tutorial: Creating GCS Bucket and Uploading Data
+# Tutorial: Creating GCS Buckets and Uploading Data
 ## AlphaFold 3 Cluster - Dry Run Documentation
 
-**Status**: Planning (not yet executed)
+**Status**: Completed
+**Completed**: <DATE>
+**Account**: <EMAIL>
 **Project ID**: `af3-cluster-dryrun`
 
 ---
@@ -14,16 +16,19 @@
 
 ---
 
-## Create GCS Bucket
+## Create GCS Buckets
 
 ### Bucket Naming
 
 Bucket names must be **globally unique** across all of Google Cloud.
 
-**Our bucket**: `af3-dryrun-weights`
-**Production bucket**: Choose unique name (e.g., `kamounlab-af3-weights`)
+**Our buckets**:
+- Weights: `af3-dryrun-weights`
+- Databases: `af3-dryrun-databases`
 
-### Create Bucket Command
+**Production buckets**: Choose unique names (e.g., `kamounlab-af3-weights`, `kamounlab-af3-databases`)
+
+### Create Weights Bucket Command
 
 ```bash
 gsutil mb -p af3-cluster-dryrun -l us-central1 gs://af3-dryrun-weights/
@@ -33,6 +38,16 @@ gsutil mb -p af3-cluster-dryrun -l us-central1 gs://af3-dryrun-weights/
 - `-p` : Project ID
 - `-l` : Location (region) - must match cluster region
 - `gs://` : Google Storage protocol
+
+**Output**: Bucket created confirmation.
+
+### Create Database Bucket Command
+
+```bash
+gsutil mb -p af3-cluster-dryrun -l us-central1 gs://af3-dryrun-databases/
+```
+
+**Important**: Region must match cluster region (`us-central1` in this case) for optimal performance and to avoid egress charges.
 
 **Output**: Bucket created confirmation.
 
@@ -183,11 +198,12 @@ Should match.
 
 Before cluster deployment:
 
-- [ ] Bucket created in correct region
+- [ ] Weights bucket created in correct region
+- [ ] Database bucket created in correct region
 - [ ] AF3 weights uploaded
 - [ ] Upload verified with `gsutil ls`
 - [ ] File sizes match original
-- [ ] Bucket name matches deployment config
+- [ ] Bucket names match deployment config
 
 ---
 
@@ -202,6 +218,6 @@ See: Deployment tutorial (when created)
 
 ---
 
-**Document Version**: 1.0
+**Document Version**: 2.0
 **Last Updated**: 2025-10-28
-**Status**: Planning - not yet executed
+**Status**: Completed

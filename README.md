@@ -177,7 +177,27 @@ The deployment process has distinct phases:
 
 ---
 
-### 8. Generate and Review Terraform Plan
+### 8. Build AlphaFold 3 Software Image
+
+**Document**: `tutorial_software_creation.md`
+
+**What you do**:
+- Clone scientific-computing-examples repository
+- Create Cloud Build environment and worker pool
+- Create artifact repositories (docker, sifs)
+- Build AlphaFold 3 container image
+- Remove build environment
+- Verify upload to Artifact Registry
+
+**Time required**: 45-60 minutes
+
+**Cost**: ~$0.20-0.40 per build
+
+**Critical step**: Container image required for cluster deployment.
+
+---
+
+### 9. Generate and Review Terraform Plan
 
 **Document**: `tutorial_terraform_planning.md`
 
@@ -195,7 +215,7 @@ The deployment process has distinct phases:
 
 ---
 
-### 9. Create Bucket and Upload Data
+### 10. Create Buckets and Upload Data
 
 **Document**: `tutorial_bucket_and_upload.md`
 
@@ -234,7 +254,9 @@ gsutil ls -lh gs://af3-dryrun-weights/
 - **GPUs**: 4x A100 80GB (a2-ultragpu-1g)
 - **Skip datapipeline**: 0 CPU nodes (have precomputed MSAs)
 - **Skip databases**: No template search, MSAs only
-- **Buckets**: Model weights only (af3-dryrun-weights)
+- **Buckets**:
+  - Weights bucket: `af3-dryrun-weights`
+  - Database bucket: `af3-dryrun-databases`
 
 **Cost implications**: ~$12-16/hour when 4 GPUs running, $0 when idle (autoscaling).
 
@@ -252,7 +274,9 @@ gsutil ls -lh gs://af3-dryrun-weights/
 - ✅ Cluster Toolkit built
 - ✅ ADC configured
 - ✅ Cluster configured
+- ✅ AlphaFold 3 software image built
 - ✅ Terraform configs generated and validated
+- ✅ GCS buckets created (weights, databases)
 
 **Waiting on**:
 - ⏳ Quota approval (2-5 business days)
@@ -353,8 +377,6 @@ When ready to deploy to production account:
 - Review Slurm job submission process
 
 **When quotas approved**:
-- Create GCS bucket: `gsutil mb -p af3-cluster-dryrun -l us-central1 gs://af3-dryrun-weights/`
-- Upload AF3 model weights to bucket
 - Deploy: `./gcluster deploy af3-slurm`
 - Test with single prediction
 - Document deployment process
